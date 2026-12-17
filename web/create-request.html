@@ -1,12 +1,40 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Page Title</title>
-    <link rel='stylesheet' href='main.css'>
+  <meta charset="UTF-8">
+  <title>تقديم طلب جديد - متتبع الطلبات</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1> تقديم طلب <h1>    
+  <main>
+    <h1>تقديم طلب جديد</h1>
+    <form action="my-requests.html">
+      <div>
+        <label for="title">عنوان الطلب:</label><br>
+        <input type="text" id="title" name="title" required placeholder="مثال: طلب صيانة حاسوب">
+      </div>
+      <br>
+
+      <div>
+        <label for="category">تصنيف الطلب:</label><br>
+        <select id="category" name="category">
+          <option value="it">دعم تقني وصيانة</option>
+          <option value="hr">شؤون إدارية</option>
+          <option value="finance">مالية ومحاسبة</option>
+        </select>
+      </div>
+      <br>
+
+      <div>
+        <label for="details">تفاصيل الطلب:</label><br>
+        <textarea id="details" name="details" rows="4" required placeholder="اشرح تفاصيل طلبك هنا..."></textarea>
+      </div>
+      <br>
+
+      <button type="submit" onclick="confirmRequest()">إرسال الطلب</button>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
