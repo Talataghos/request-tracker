@@ -1,11 +1,9 @@
 public class Main {
     public static void main(String[] args) {
-        int requestId = 101;
-        String title = "Computer Maintenance";
-        String status = "Pending";
+        Request req1 = new Request(101, "Computer Maintenance", "Pending");
+        Request req2 = new Request(102, "Annual Leave", "Approved");
 
-        System.out.println("Request ID: " + requestId);
-        System.out.println("Title: " + title);
-        System.out.println("Status: " + status);
+        req1.printInfo();
+        req2.printInfo();
     }
 }
