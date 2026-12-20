@@ -12,4 +12,7 @@ public class Request {
     public void printInfo() {
         System.out.println("#" + id + " - " + title + " [" + status + "]");
     }
+    public void updateStatus(String newStatus) {
+        this.status = newStatus;
+    }
 }

@@ -1,9 +1,22 @@
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
-        Request req1 = new Request(101, "Computer Maintenance", "Pending");
-        Request req2 = new Request(102, "Annual Leave", "Approved");
+        // إنشاء قائمة لحفظ جميع الطلبات
+        ArrayList<Request> requests = new ArrayList<>();
 
-        req1.printInfo();
-        req2.printInfo();
+        // إضافة طلبات جديدة للقائمة
+        requests.add(new Request(101, "Computer Maintenance", "Pending"));
+        requests.add(new Request(102, "Annual Leave", "Pending"));
+        requests.add(new Request(103, "Office Supplies", "Approved"));
+
+        // الموافقة على الطلب الأول وتغيير حالته
+        requests.get(0).updateStatus("Approved");
+
+        // طباعة جميع الطلبات الموجودة بالقائمة
+        System.out.println("=== All Requests ===");
+        for (Request r : requests) {
+            r.printInfo();
+        }
     }
 }
