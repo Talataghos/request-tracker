@@ -55,4 +55,28 @@ th, td {
 
 th {
   background-color: #f8f9fa;
+
+}
+nav {
+  background-color: #ffffff;
+  width: 600px;
+  margin: 0 auto 20px auto;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: #007bff;
+  font-weight: bold;
+  margin: 0 12px;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+
+nav a:hover {
+  background-color: #007bff;
+  color: #ffffff;
 }
