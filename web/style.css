@@ -1,30 +1,68 @@
-/* الهوية البصرية الرسمية للمحافظة */
+/* الهوية البصرية الرسمية - الأخضر الملكي */
+/* خلفية بتدرج لوني دافئ مع زخرفة هندسية ناعمة */
 body {
-  background-color: #eef2f0;
-  background-image: linear-gradient(135deg, #eef2f0 0%, #dce5e0 100%);
+  background-color: #e6ece9;
+  background-image: 
+    radial-gradient(circle at 100% 150%, #e6ece9 24%, #ffffff 25%, #ffffff 28%, #e6ece9 29%, #e6ece9 36%, #ffffff 36%, #ffffff 40%, transparent 40%, transparent),
+    radial-gradient(circle at 0 150%, #e6ece9 24%, #ffffff 25%, #ffffff 28%, #e6ece9 29%, #e6ece9 36%, #ffffff 36%, #ffffff 40%, transparent 40%, transparent),
+    radial-gradient(circle at 50% 100%, #ffffff 10%, #e6ece9 11%, #e6ece9 23%, #ffffff 24%, #ffffff 30%, #e6ece9 31%, #e6ece9 43%, #ffffff 44%, #ffffff 50%, #e6ece9 51%, #e6ece9 63%, #ffffff 64%, #ffffff 71%, transparent 71%, transparent);
+  background-size: 60px 30px;
   font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
   margin: 0;
   padding: 0;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* شريط تذييل رسمي أسفل الصفحة */
+.gov-footer {
+  background-color: #0e3322;
+  color: #d4e6dc;
+  text-align: center;
+  padding: 12px;
+  font-size: 13px;
+  border-top: 3px solid #c5a059;
+  margin-top: auto;
 }
 
 /* الترويسة الرسمية العليا */
 .gov-header {
-  background-color: #14452f;
+  background: linear-gradient(135deg, #0e3322 0%, #14452f 100%);
   color: #ffffff;
-  text-align: center;
-  padding: 20px 10px;
+  padding: 18px 20px;
   border-bottom: 4px solid #c5a059;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
 }
 
-.gov-header h2 {
+.gov-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 50%;
+  padding: 4px;
+  border: 2px solid #c5a059;
+}
+
+.gov-title {
+  text-align: right;
+}
+
+.gov-title h2 {
   margin: 0;
   font-size: 22px;
-  letter-spacing: 0.5px;
 }
 
-.gov-header p {
+.gov-title p {
   margin: 5px 0 0 0;
   font-size: 13px;
   color: #d4e6dc;
@@ -77,7 +115,7 @@ h1 {
   font-size: 21px;
   margin-top: 0;
   margin-bottom: 20px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #e2e8e5;
   padding-bottom: 10px;
 }
 
@@ -86,7 +124,7 @@ input, select, textarea {
   width: 95%;
   padding: 10px;
   margin-top: 6px;
-  border: 1px solid #ccc;
+  border: 1px solid #cfd8d3;
   border-radius: 6px;
   font-family: inherit;
 }
