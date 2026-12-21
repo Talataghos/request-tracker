@@ -1,82 +1,137 @@
+/* الهوية البصرية الرسمية للمحافظة */
 body {
-  background-color: #f4f6f9;
-  font-family: Tahoma, Arial, sans-serif;
+  background-color: #eef2f0;
+  background-image: linear-gradient(135deg, #eef2f0 0%, #dce5e0 100%);
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
   margin: 0;
-  padding: 20px;
+  padding: 0;
+  min-height: 100vh;
 }
 
-main {
-  background-color: #ffffff;
-  width: 350px;
-  margin: 50px auto;
-  padding: 25px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
+/* الترويسة الرسمية العليا */
+.gov-header {
+  background-color: #14452f;
+  color: #ffffff;
+  text-align: center;
+  padding: 20px 10px;
+  border-bottom: 4px solid #c5a059;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-h1 {
-  color: #2c3e50;
+.gov-header h2 {
+  margin: 0;
   font-size: 22px;
-  margin-bottom: 20px;
+  letter-spacing: 0.5px;
 }
 
-input {
-  width: 93%;
-  padding: 8px;
-  margin-top: 5px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+.gov-header p {
+  margin: 5px 0 0 0;
+  font-size: 13px;
+  color: #d4e6dc;
 }
 
-button {
-  background-color: #007bff;
-  color: white;
-  width: 100%;
-  padding: 10px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-.wide-box {
-  width: 600px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-}
-
-th, td {
-  border: 1px solid #ddd;
-  padding: 10px;
-  text-align: right;
-}
-
-th {
-  background-color: #f8f9fa;
-
-}
+/* شريط التنقل */
 nav {
   background-color: #ffffff;
-  width: 600px;
-  margin: 0 auto 20px auto;
+  width: 650px;
+  margin: 20px auto;
   padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
+  border-radius: 8px;
+  border: 1px solid #cfd8d3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
   text-align: center;
 }
 
 nav a {
   text-decoration: none;
-  color: #007bff;
+  color: #14452f;
   font-weight: bold;
-  margin: 0 12px;
-  padding: 6px 10px;
-  border-radius: 5px;
+  margin: 0 10px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: 0.3s;
 }
 
 nav a:hover {
-  background-color: #007bff;
+  background-color: #14452f;
   color: #ffffff;
+}
+
+/* البطاقات الرئيسية */
+main {
+  background-color: #ffffff;
+  width: 400px;
+  margin: 25px auto;
+  padding: 30px;
+  border-top: 4px solid #14452f;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.wide-box {
+  width: 650px;
+}
+
+h1 {
+  color: #14452f;
+  font-size: 21px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+/* حقول الإدخال */
+input, select, textarea {
+  width: 95%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #14452f;
+}
+
+/* الأزرار */
+button {
+  background-color: #14452f;
+  color: #ffffff;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0e3322;
+}
+
+/* الجداول */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #e0e0e0;
+  padding: 12px;
+  text-align: right;
+}
+
+th {
+  background-color: #14452f;
+  color: #ffffff;
+}
+
+tr:nth-child(even) {
+  background-color: #f8faf9;
 }
