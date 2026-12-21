@@ -7,11 +7,12 @@ import java.util.ArrayList;
 public class Main {
     public static void main(String[] args) throws Exception {
         // 1. تجهيز قائمة الطلبات كما فعلنا سابقاً
+        // 1. تجهيز قائمة الطلبات باللغة العربية
         ArrayList<Request> requests = new ArrayList<>();
-        requests.add(new Request(101, "Computer Maintenance", "Pending"));
-        requests.add(new Request(102, "Annual Leave", "Approved"));
-        requests.get(0).updateStatus("Approved");
-
+        requests.add(new Request(101, "طلب صيانة حاسوب", "قيد المراجعة"));
+        requests.add(new Request(102, "طلب إجازة سنوية", "مقبول"));
+        requests.get(0).updateStatus("مقبول");
+       
         // 2. إنشاء سيرفر ويب يعمل على المنفذ 8080
         HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
 

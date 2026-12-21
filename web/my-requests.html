@@ -6,14 +6,15 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav >
-    <a href="login.html">تسجيل الدخول</a> 
-    <a href="create-request.html">تقديم طلب</a> 
-    <a href="my-requests.html">طلباتي</a> 
+  <nav>
+    <a href="login.html">تسجيل الدخول</a>
+    <a href="create-request.html">تقديم طلب</a>
+    <a href="my-requests.html">طلباتي</a>
     <a href="dashboard.html">لوحة الموظف</a>
   </nav>
+
   <main class="wide-box">
-    <h1>طلباتي السابقة</h1>
+    <h1>طلباتي (من السيرفر مباشرة)</h1>
     <a href="create-request.html">+ تقديم طلب جديد</a>
     <br><br>
 
@@ -22,25 +23,15 @@
         <tr>
           <th>رقم الطلب</th>
           <th>عنوان الطلب</th>
-          <th>التصنيف</th>
           <th>الحالة</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td>#101</td>
-          <td>طلب صيانة حاسوب</td>
-          <td>دعم تقني</td>
-          <td>قيد المراجعة</td>
-        </tr>
-        <tr>
-          <td>#102</td>
-          <td>طلب إجازة إدارية</td>
-          <td>شؤون إدارية</td>
-          <td>مقبول</td>
-        </tr>
+      <tbody id="requests-body">
+        <!-- سيتم تعبئة البيانات هنا تلقائياً من Java -->
       </tbody>
     </table>
   </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
