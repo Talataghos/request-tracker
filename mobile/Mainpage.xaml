@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://microsoft.com"
+             xmlns:x="http://microsoft.com"
+             x:Class="RequestTrackerMobile.MainPage"
+             Title="متتبع الطلبات - محافظة دمشق"
+             FlowDirection="RightToLeft">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="البوابة الإلكترونية لمتابعة الطلبات"
+               FontSize="20"
+               FontAttributes="Bold"
+               TextColor="#14452f"
+               HorizontalOptions="Center" />
+
+        <Button Text="تحديث قائمة الطلبات"
+                BackgroundColor="#14452f"
+                TextColor="White"
+                Clicked="OnLoadRequestsClicked" />
+
+        <CollectionView x:Name="RequestsList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="#c5a059" Padding="10" Margin="0,5">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16" />
+                            <Label Text="{Binding Status}" TextColor="#14452f" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
