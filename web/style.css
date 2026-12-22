@@ -69,23 +69,30 @@ body {
 }
 
 /* شريط التنقل */
+
 nav {
   background-color: #ffffff;
   width: 90%;
   max-width: 750px;
-  margin: 20px auto;
-  padding: 12px;
+  box-sizing: border-box;
+  margin: 15px auto;
+  padding: 10px;
   border-radius: 8px;
   border: 1px solid #cfd8d3;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
 nav a {
   text-decoration: none;
   color: #14452f;
+  background-color: #f4f7f5;
+  border: 1px solid #d4e0d9;
   font-weight: bold;
-  margin: 0 10px;
+  font-size: 14px;
   padding: 8px 14px;
   border-radius: 6px;
   transition: 0.3s;
