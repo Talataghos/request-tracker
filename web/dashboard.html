@@ -21,6 +21,15 @@
 
   <main class="wide-box">
     <h1>لوحة إدارة الطلبات (الموظف)</h1>
+    <div style="margin-bottom: 15px;">
+      <label for="status-filter"><strong>تصفية الطلبات حسب الحالة:</strong></label>
+      <select id="status-filter" onchange="filterDashboard()" style="width: auto; padding: 6px 12px; margin-right: 10px;">
+        <option value="all">عرض الكل</option>
+        <option value="قيد المراجعة">قيد المراجعة فقط</option>
+        <option value="مقبول">المقبولة فقط</option>
+        <option value="مرفوض">المرفوضة فقط</option>
+      </select>
+    </div>
     <table>
       <thead>
         <tr>

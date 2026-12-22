@@ -7,30 +7,30 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
- <header class="gov-header">
+  <header class="gov-header">
     <img src="logo.png" alt="شعار المحافظة" class="gov-logo">
     <div class="gov-title">
       <h2>الجمهورية العربية السورية - محافظة دمشق</h2>
-      <p>البوابة الإلكترونية لمتابعة معاملات وطلبات المواطنين والموظفين</p>
+      <p>بطاقة تفاصيل المعاملة وسجل المتابعة</p>
     </div>
   </header>
+
   <nav>
-    <a href="login.html">تسجيل الدخول</a>
-    <a href="create-request.html">تقديم طلب</a>
-    <a href="my-requests.html">طلباتي</a>
-    <a href="dashboard.html">لوحة الموظف</a>
+    <a href="login.html">تسجيل الخروج</a>
+    <a href="javascript:history.back()">العودة للقائمة السابقة</a>
   </nav>
+
   <main class="wide-box">
-    <h1>تفاصيل الطلب #101</h1>
-    <p><strong>العنوان:</strong> طلب صيانة حاسوب</p>
-    <p><strong>التصنيف:</strong> دعم تقني وصيانة</p>
-    <p><strong>الحالة الحالية:</strong> قيد المراجعة</p>
-    <p><strong>التفاصيل:</strong> الجهاز لا يعمل ويحتاج لفحص فوري.</p>
-    <br>
-    <a href="dashboard.html">العودة للوحة الموظف</a>
+    <h1>تفاصيل الطلب والبيانات الكاملة</h1>
+    <div id="request-details-box" style="line-height: 2; font-size: 16px;">
+      <!-- سيتم تعبئة التفاصيل هنا تلقائياً -->
+    </div>
   </main>
+
   <footer class="gov-footer">
     جميع الحقوق محفوظة © 2026 - مديرية المعلوماتية والتحول الرقمي - محافظة دمشق
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
