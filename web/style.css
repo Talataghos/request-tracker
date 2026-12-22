@@ -69,7 +69,8 @@ body {
 /* شريط التنقل */
 nav {
   background-color: #ffffff;
-  width: 650px;
+  width: 90%;
+  max-width: 750px;
   margin: 20px auto;
   padding: 12px;
   border-radius: 8px;
@@ -96,8 +97,9 @@ nav a:hover {
 /* البطاقات الرئيسية */
 main {
   background-color: #ffffff;
-  width: 400px;
-  margin: 25px auto;
+  width: 90%;
+  max-width: 400px;
+  margin: auto;
   padding: 30px;
   border-top: 4px solid #14452f;
   border-radius: 10px;
@@ -105,7 +107,10 @@ main {
 }
 
 .wide-box {
-  width: 650px;
+  width: 90%;
+  max-width: 750px;
+
+
 }
 
 h1 {
