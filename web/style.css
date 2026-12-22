@@ -15,9 +15,7 @@ body {
   flex-direction: column;
 }
 
-main {
-  flex: 1;
-}
+
 
 /* شريط تذييل رسمي أسفل الصفحة */
 .gov-footer {
