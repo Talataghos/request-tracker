@@ -3,34 +3,34 @@ import java.io.*;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Main {
     static final String FILE_NAME = "requests.txt";
 
-    // دالة لحفظ جميع الطلبات في ملف نصي بشكل دائم
     static void saveToFile(ArrayList<Request> requests) throws IOException {
         ArrayList<String> lines = new ArrayList<>();
         for (Request r : requests) {
-            lines.add(r.id + ";" + r.title + ";" + r.status);
+            lines.add(r.id + ";" + r.title + ";" + r.category + ";" + r.description + ";" + r.status + ";" + r.date);
         }
         Files.write(Paths.get(FILE_NAME), lines, StandardCharsets.UTF_8);
     }
 
-    // دالة لقراءة الطلبات المحفوظة عند تشغيل السيرفر
     static ArrayList<Request> loadFromFile() throws IOException {
         ArrayList<Request> list = new ArrayList<>();
         Path path = Paths.get(FILE_NAME);
         if (Files.exists(path)) {
             for (String line : Files.readAllLines(path, StandardCharsets.UTF_8)) {
-                String[] parts = line.split(";");
-                if (parts.length == 3) {
-                    list.add(new Request(Integer.parseInt(parts[0]), parts[1], parts[2]));
+                String[] p = line.split(";");
+                if (p.length == 6) {
+                    list.add(new Request(Integer.parseInt(p[0]), p[1], p[2], p[3], p[4], p[5]));
                 }
             }
-        } else {
-            list.add(new Request(101, "طلب صيانة حاسوب", "مقبول"));
-            list.add(new Request(102, "طلب إجازة سنوية", "قيد المراجعة"));
+        }
+        if (list.isEmpty()) {
+            list.add(new Request(101, "طلب صيانة حاسوب", "دعم تقني", "توقف الشاشة عن العمل في القسم الإداري", "مقبول", "2026-12-20"));
+            list.add(new Request(102, "طلب إجازة سنوية", "شؤون إدارية", "إجازة لمدة يومين لظروف عائلية", "قيد المراجعة", "2026-12-22"));
             saveToFile(list);
         }
         return list;
@@ -53,9 +53,13 @@ public class Main {
             if ("POST".equals(exchange.getRequestMethod())) {
                 String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
                 String title = body.replaceAll(".*\"title\":\"([^\"]+)\".*", "$1");
+                String category = body.contains("\"category\"") ? body.replaceAll(".*\"category\":\"([^\"]+)\".*", "$1") : "عام";
+                String desc = body.contains("\"description\"") ? body.replaceAll(".*\"description\":\"([^\"]+)\".*", "$1") : "لا يوجد وصف";
+                String today = LocalDate.now().toString();
+
                 int newId = 101 + requests.size();
-                requests.add(new Request(newId, title, "قيد المراجعة"));
-                saveToFile(requests); // حفظ فوري بعد الإضافة
+                requests.add(new Request(newId, title, category, desc, "قيد المراجعة", today));
+                saveToFile(requests);
             }
 
             StringBuilder response = new StringBuilder("[");
@@ -63,7 +67,10 @@ public class Main {
                 Request r = requests.get(i);
                 response.append("{\"id\":").append(r.id)
                         .append(",\"title\":\"").append(r.title)
-                        .append("\",\"status\":\"").append(r.status).append("\"}");
+                        .append("\",\"category\":\"").append(r.category)
+                        .append("\",\"description\":\"").append(r.description)
+                        .append("\",\"status\":\"").append(r.status)
+                        .append("\",\"date\":\"").append(r.date).append("\"}");
                 if (i < requests.size() - 1) response.append(",");
             }
             response.append("]");
@@ -94,7 +101,7 @@ public class Main {
                 for (Request r : requests) {
                     if (r.id == id) {
                         r.updateStatus(status);
-                        saveToFile(requests); // حفظ فوري بعد تعديل الحالة
+                        saveToFile(requests);
                         break;
                     }
                 }
@@ -109,6 +116,6 @@ public class Main {
         });
 
         server.start();
-        System.out.println("Server is running with permanent storage!");
+        System.out.println("Server is running with categories and dates!");
     }
 }

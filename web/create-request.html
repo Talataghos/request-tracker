@@ -22,30 +22,27 @@
   </nav>
   <main>
     <h1>تقديم طلب جديد</h1>
-    <form action="my-requests.html">
+    <form onsubmit="confirmRequest(event)">
       <div>
         <label for="title">عنوان الطلب:</label><br>
-        <input type="text" id="title" name="title" required placeholder="مثال: طلب صيانة حاسوب">
+        <input type="text" id="title" required placeholder="مثال: صيانة طابعة">
       </div>
       <br>
-
       <div>
-        <label for="category">تصنيف الطلب:</label><br>
-        <select id="category" name="category">
-          <option value="it">دعم تقني وصيانة</option>
-          <option value="hr">شؤون إدارية</option>
-          <option value="finance">مالية ومحاسبة</option>
+        <label for="category">تصنيف المعاملة:</label><br>
+        <select id="category">
+          <option value="دعم تقني">دعم تقني وصيانة</option>
+          <option value="شؤون إدارية">شؤون إدارية وإجازات</option>
+          <option value="خدمات عامة">خدمات عامة ومراجعات</option>
         </select>
       </div>
       <br>
-
       <div>
-        <label for="details">تفاصيل الطلب:</label><br>
-        <textarea id="details" name="details" rows="4" required placeholder="اشرح تفاصيل طلبك هنا..."></textarea>
+        <label for="description">التفاصيل والوصف:</label><br>
+        <textarea id="description" rows="3" required placeholder="اشرح تفاصيل طلبك هنا..."></textarea>
       </div>
       <br>
-
-      <button type="submit" onclick="confirmRequest(event)">إرسال الطلب</button>
+      <button type="submit">إرسال الطلب</button>
     </form>
   </main>
 

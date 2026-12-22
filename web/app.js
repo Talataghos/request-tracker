@@ -1,12 +1,14 @@
 
 function confirmRequest(event) {
   if (event) event.preventDefault();
-  const titleInput = document.getElementById("title");
-  if (!titleInput) return;
+  const title = document.getElementById("title").value;
+  const category = document.getElementById("category").value;
+  const description = document.getElementById("description").value.replace(/\n/g, " ");
+
   fetch("http://localhost:8080/requests", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title: titleInput.value })
+    body: JSON.stringify({ title, category, description })
   }).then(() => {
     alert("تم إرسال طلبك وحفظه بنجاح!");
     window.location.href = "my-requests.html";
@@ -56,7 +58,16 @@ if (detailsBox) {
   const reqId = parseInt(new URLSearchParams(window.location.search).get("id"));
   fetch("http://localhost:8080/requests").then(r => r.json()).then(data => {
     const req = data.find(r => r.id === reqId);
-    if (req) detailsBox.innerHTML = `<p><strong>رقم المعاملة:</strong> #${req.id}</p><p><strong>الموضوع:</strong> ${req.title}</p><p><strong>الحالة:</strong> ${req.status}</p>`;
+    if (req) {
+      detailsBox.innerHTML = `
+        <p><strong>رقم المعاملة:</strong> #${req.id}</p>
+        <p><strong>موضوع الطلب:</strong> ${req.title}</p>
+        <p><strong>التصنيف:</strong> ${req.category}</p>
+        <p><strong>تاريخ التقديم:</strong> ${req.date}</p>
+        <p><strong>الوصف التفصيلي:</strong> ${req.description}</p>
+        <p><strong>الحالة الحالية:</strong> ${req.status}</p>
+      `;
+    }
   });
 }
 
