@@ -59,18 +59,21 @@ if (detailsBox) {
   fetch("http://localhost:8080/requests").then(r => r.json()).then(data => {
     const req = data.find(r => r.id === reqId);
     if (req) {
+      const steps = req.history.split(" | ").map(s => `<li style="margin-bottom:8px;">${s}</li>`).join("");
       detailsBox.innerHTML = `
         <p><strong>رقم المعاملة:</strong> #${req.id}</p>
         <p><strong>موضوع الطلب:</strong> ${req.title}</p>
         <p><strong>التصنيف:</strong> ${req.category}</p>
         <p><strong>تاريخ التقديم:</strong> ${req.date}</p>
         <p><strong>الوصف التفصيلي:</strong> ${req.description}</p>
-        <p><strong>الحالة الحالية:</strong> ${req.status}</p>
+        <p><strong>الحالة الحالية:</strong> <span style="background:#eef2f0; padding:4px 10px; border-radius:5px; color:#14452f; font-weight:bold;">${req.status}</span></p>
+        <hr style="border:0; border-top:1px solid #ddd; margin:15px 0;">
+        <h3 style="color:#14452f; margin-bottom:10px;">سجل متابعة وتغيّر حالة الطلب:</h3>
+        <ul style="background:#f8faf9; padding:15px 30px; border-radius:8px; border-right:4px solid #c5a059;">${steps}</ul>
       `;
     }
   });
 }
-
 function handleLogin(event) {
   if (event) event.preventDefault();
   const email = document.getElementById("email").value.toLowerCase();
