@@ -120,3 +120,22 @@ const navBar = document.querySelector("nav");
 if (localStorage.getItem("userRole") === "admin" && navBar && window.location.pathname.includes("dashboard.html")) {
   navBar.innerHTML += `<a href="admin.html">إحصائيات المدير</a>`;
 }
+// 9. دالة البحث الفوري في جدول المدير العام (تبحث في الرقم والعنوان والحالة)
+function searchAdminTable() {
+  const query = document.getElementById("admin-search").value.toLowerCase();
+  const rows = document.querySelectorAll("#admin-table-body tr");
+  rows.forEach(row => {
+    const text = row.innerText.toLowerCase();
+    row.style.display = text.includes(query) ? "" : "none";
+  });
+}
+
+// 10. دالة البحث الفوري في جدول طلباتي للمستخدم
+function searchUserTable() {
+  const query = document.getElementById("user-search").value.toLowerCase();
+  const rows = document.querySelectorAll("#requests-body tr");
+  rows.forEach(row => {
+    const text = row.innerText.toLowerCase();
+    row.style.display = text.includes(query) ? "" : "none";
+  });
+}
