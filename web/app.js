@@ -1,64 +1,76 @@
-
+// 1. دالة إرسال طلب جديد من صفحة تقديم الطلب إلى سيرفر Java
 function confirmRequest(event) {
-  if (event) event.preventDefault();
-  const title = document.getElementById("title").value;
-  const category = document.getElementById("category").value;
-  const description = document.getElementById("description").value.replace(/\n/g, " ");
+  if (event) event.preventDefault(); // منع تحديث الصفحة الافتراضي عند الإرسال
+  const title = document.getElementById("title").value; // جلب عنوان الطلب
+  const category = document.getElementById("category").value; // جلب التصنيف
+  const description = document.getElementById("description").value.replace(/\n/g, " "); // جلب الوصف وتنظيف الأسطر
 
+  // إرسال البيانات للسيرفر عبر طلب POST بصيغة JSON
   fetch("http://localhost:8080/requests", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title, category, description })
   }).then(() => {
     alert("تم إرسال طلبك وحفظه بنجاح!");
-    window.location.href = "my-requests.html";
+    window.location.href = "my-requests.html"; // الانتقال لصفحة طلباتي
   });
 }
 
+// 2. جلب وعرض قائمة الطلبات في صفحة (طلباتي) للمستخدم
 const tableBody = document.getElementById("requests-body");
-if (tableBody) {
+if (tableBody) { // نتأكد أننا داخل صفحة طلباتي
   fetch("http://localhost:8080/requests").then(r => r.json()).then(data => {
     data.forEach(req => {
+      // إضافة صف جديد في الجدول لكل طلب مع رابط لصفحة التفاصيل
       tableBody.innerHTML += `<tr><td>#${req.id}</td><td><a href="request-detailes.html?id=${req.id}" style="color:#14452f; font-weight:bold;">${req.title}</a></td><td>${req.status}</td></tr>`;
     });
   });
 }
 
-let allDashboardRequests = [];
+// 3. متغيرات ودوال عرض وفلترة الطلبات في (لوحة الموظف)
+let allDashboardRequests = []; // مصفوفة لحفظ كل الطلبات لفلترتها لاحقاً
 const dashboardBody = document.getElementById("dashboard-body");
+
+// دالة ترسم صفوف الجدول في لوحة الموظف مع أزرار القبول والرفض
 function renderDashboard(list) {
   if (!dashboardBody) return;
-  dashboardBody.innerHTML = "";
+  dashboardBody.innerHTML = ""; // تفريغ الجدول قبل إعادة الرسم
   list.forEach(req => {
     dashboardBody.innerHTML += `<tr><td>#${req.id}</td><td><a href="request-detailes.html?id=${req.id}" style="color:#14452f; font-weight:bold;">${req.title}</a></td><td>${req.status}</td><td><button style="width:auto; background:#28a745; padding:5px 10px;" onclick="changeStatus(${req.id}, 'مقبول')">قبول</button> <button style="width:auto; background:#dc3545; padding:5px 10px;" onclick="changeStatus(${req.id}, 'مرفوض')">رفض</button></td></tr>`;
   });
 }
+
+// دالة تصفية الطلبات عند تغيير القائمة المنسدلة (الكل / مقبول / مرفوض / قيد المراجعة)
 function filterDashboard() {
   const s = document.getElementById("status-filter").value;
   renderDashboard(s === "all" ? allDashboardRequests : allDashboardRequests.filter(r => r.status === s));
 }
 
+// جلب الطلبات من السيرفر عند فتح لوحة الموظف لأول مرة
 if (dashboardBody) {
   fetch("http://localhost:8080/requests").then(r => r.json()).then(data => {
     allDashboardRequests = data;
     renderDashboard(allDashboardRequests);
   });
 }
-
+// 4. دالة إرسال قرار الموظف (قبول أو رفض) للسيرفر وتحديث الصفحة
 function changeStatus(id, newStatus) {
   fetch("http://localhost:8080/update-status", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id: id, status: newStatus })
-  }).then(() => location.reload());
+  }).then(() => location.reload()); // إعادة تحميل الصفحة لعرض الحالة الجديدة
 }
 
+// 5. جلب وعرض التفاصيل الكاملة والسجل الزمني في صفحة (تفاصيل الطلب)
 const detailsBox = document.getElementById("request-details-box");
 if (detailsBox) {
+  // قراءة رقم الطلب (id) من رابط الصفحة بالأعلى
   const reqId = parseInt(new URLSearchParams(window.location.search).get("id"));
   fetch("http://localhost:8080/requests").then(r => r.json()).then(data => {
-    const req = data.find(r => r.id === reqId);
+    const req = data.find(r => r.id === reqId); // البحث عن الطلب المطابق للرقم
     if (req) {
+      // تقسيم سجل الحركات إلى قائمة نقاط مرتبة
       const steps = req.history.split(" | ").map(s => `<li style="margin-bottom:8px;">${s}</li>`).join("");
       detailsBox.innerHTML = `
         <p><strong>رقم المعاملة:</strong> #${req.id}</p>
@@ -74,32 +86,36 @@ if (detailsBox) {
     }
   });
 }
+
+// 6. دالة تسجيل الدخول الذكي وتوجيه كل شخص حسب دوره (مدير / موظف / مواطن)
 function handleLogin(event) {
   if (event) event.preventDefault();
   const email = document.getElementById("email").value.toLowerCase();
   if (email.includes("admin") || email.includes("manager")) {
-    localStorage.setItem("userRole", "admin");
+    localStorage.setItem("userRole", "admin"); // حفظ دور المدير في ذاكرة المتصفح
     window.location.href = "admin.html";
   } else if (email.includes("emp") || email.includes("staff")) {
-    localStorage.setItem("userRole", "staff");
+    localStorage.setItem("userRole", "staff"); // حفظ دور الموظف
     window.location.href = "dashboard.html";
   } else {
-    localStorage.setItem("userRole", "user");
+    localStorage.setItem("userRole", "user"); // حفظ دور المواطن
     window.location.href = "my-requests.html";
   }
 }
 
+// 7. حساب وعرض الإحصائيات والجدول الكامل في (لوحة المدير العام)
 const adminStats = document.getElementById("admin-stats");
 const adminTable = document.getElementById("admin-table-body");
 if (adminStats && adminTable) {
   fetch("http://localhost:8080/requests").then(r => r.json()).then(data => {
-    const ok = data.filter(r => r.status === "مقبول").length;
-    const wait = data.filter(r => r.status === "قيد المراجعة").length;
+    const ok = data.filter(r => r.status === "مقبول").length; // حساب عدد الطلبات المقبولة
+    const wait = data.filter(r => r.status === "قيد المراجعة").length; // حساب قيد المراجعة
     adminStats.innerHTML = `<div style="background:#f4f7f5;padding:15px;border:1px solid #14452f;flex:1;"><strong>الكل:</strong> ${data.length}</div><div style="background:#f4f7f5;padding:15px;border:1px solid #28a745;flex:1;"><strong>المقبولة:</strong> ${ok}</div><div style="background:#f4f7f5;padding:15px;border:1px solid #c5a059;flex:1;"><strong>قيد المراجعة:</strong> ${wait}</div>`;
     data.forEach(req => { adminTable.innerHTML += `<tr><td>#${req.id}</td><td>${req.title}</td><td>${req.status}</td></tr>`; });
   });
 }
 
+// 8. إظهار رابط العودة لصفحة المدير داخل لوحة الموظف إذا كان الشخص المسجل هو المدير
 const navBar = document.querySelector("nav");
 if (localStorage.getItem("userRole") === "admin" && navBar && window.location.pathname.includes("dashboard.html")) {
   navBar.innerHTML += `<a href="admin.html">إحصائيات المدير</a>`;
