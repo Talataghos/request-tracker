@@ -21,7 +21,7 @@ public class Main {
         ArrayList<String> lines = new ArrayList<>();
         for (Request r : requests) {
             // نجمع بيانات كل طلب في سطر واحد مفصول بفاصلة منقوطة (;)
-            lines.add(r.id + ";" + r.title + ";" + r.category + ";" + r.description + ";" + r.status + ";" + r.date + ";" + r.history);
+            lines.add(r.id + ";" + r.title + ";" + r.category + ";" + r.description + ";" + r.status + ";" + r.date + ";" + r.history + ";" + r.priority);
         }
         Files.write(Paths.get(FILE_NAME), lines, StandardCharsets.UTF_8);
     }
@@ -32,18 +32,13 @@ public class Main {
         Path path = Paths.get(FILE_NAME);
         if (Files.exists(path)) {
             for (String line : Files.readAllLines(path, StandardCharsets.UTF_8)) {
-                String[] p = line.split(";"); // تقسيم السطر إلى 7 خانات
-                if (p.length == 7) {
-                    list.add(new Request(Integer.parseInt(p[0]), p[1], p[2], p[3], p[4], p[5], p[6]));
+                String[] p = line.split(";"); // تقسيم السطر إلى 8 خانات
+                if (p.length == 8) {
+                    list.add(new Request(Integer.parseInt(p[0]), p[1], p[2], p[3], p[4], p[5], p[6], p[7]));
                 }
             }
         }
-        // إذا كان الملف فارغاً أو غير موجود، نضيف طلبين تجريبيين جاهزين للعرض
-        if (list.isEmpty()) {
-            list.add(new Request(101, "طلب صيانة حاسوب", "دعم تقني", "توقف الشاشة عن العمل", "مقبول", "2026-12-20", "تم تقديم الطلب بتاريخ 2026-12-20 09:30 | تم تغيير الحالة إلى (مقبول) بتاريخ 2026-12-20 11:15"));
-            list.add(new Request(102, "طلب إجازة سنوية", "شؤون إدارية", "إجازة لمدة يومين", "قيد المراجعة", "2026-12-23", "تم تقديم الطلب بتاريخ 2026-12-23 10:00"));
-            saveToFile(list);
-        }
+    
         return list;
     }
 
@@ -73,9 +68,9 @@ public class Main {
                 String desc = body.contains("\"description\"") ? body.replaceAll(".*\"description\":\"([^\"]+)\".*", "$1") : "لا يوجد وصف";
                 String timeNow = nowTime();
                 String today = timeNow.split(" ")[0];
-
+                String priority = body.contains("\"priority\"") ? body.replaceAll(".*\"priority\":\"([^\"]+)\".*", "$1") : "عادي";
                 int newId = 101 + requests.size();
-                requests.add(new Request(newId, title, category, desc, "قيد المراجعة", today, "تم تقديم الطلب بتاريخ " + timeNow));
+                requests.add(new Request(newId, title, category, desc, "قيد المراجعة", today, "تم تقديم الطلب بتاريخ " + timeNow, priority));
                 saveToFile(requests);
             }
 
@@ -89,7 +84,10 @@ public class Main {
                         .append("\",\"description\":\"").append(r.description)
                         .append("\",\"status\":\"").append(r.status)
                         .append("\",\"date\":\"").append(r.date)
-                        .append("\",\"history\":\"").append(r.history).append("\"}");
+                        .append("\",\"history\":\"").append(r.history)
+                        .append("\",\"priority\":\"").append(r.priority).append("\"}");
+
+
                 if (i < requests.size() - 1) response.append(",");
             }
             response.append("]");

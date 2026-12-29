@@ -4,12 +4,12 @@ function confirmRequest(event) {
   const title = document.getElementById("title").value; // جلب عنوان الطلب
   const category = document.getElementById("category").value; // جلب التصنيف
   const description = document.getElementById("description").value.replace(/\n/g, " "); // جلب الوصف وتنظيف الأسطر
-
+  const priority = document.getElementById("priority").value; //جلب الاولوية
   // إرسال البيانات للسيرفر عبر طلب POST بصيغة JSON
   fetch("http://localhost:8080/requests", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title, category, description })
+    body: JSON.stringify({ title, category, description, priority })
   }).then(() => {
     alert("تم إرسال طلبك وحفظه بنجاح!");
     window.location.href = "my-requests.html"; // الانتقال لصفحة طلباتي
@@ -75,6 +75,7 @@ if (detailsBox) {
       detailsBox.innerHTML = `
         <p><strong>رقم المعاملة:</strong> #${req.id}</p>
         <p><strong>موضوع الطلب:</strong> ${req.title}</p>
+        <p><strong>الأولوية:</strong> ${req.priority}</p>
         <p><strong>التصنيف:</strong> ${req.category}</p>
         <p><strong>تاريخ التقديم:</strong> ${req.date}</p>
         <p><strong>الوصف التفصيلي:</strong> ${req.description}</p>

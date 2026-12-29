@@ -8,9 +8,9 @@ public class Request {
     String status;       // الحالة الحالية (قيد المراجعة، مقبول، مرفوض)
     String date;         // تاريخ تقديم الطلب
     String history;      // سجل زمني يوثّق كل حركة وتغيير صار على الطلب
-
+    String priority;     //اولوية الطلب مثل عادي او مستعجل
     // دالة البناء (Constructor): تُستدعى عند إنشاء طلب جديد لتعبئة بياناته الأساسية
-    public Request(int id, String title, String category, String description, String status, String date, String history) {
+    public Request(int id, String title, String category, String description, String status, String date, String history, String priority) {
         this.id = id;
         this.title = title;
         this.category = category;
@@ -18,6 +18,7 @@ public class Request {
         this.status = status;
         this.date = date;
         this.history = history;
+        this.priority = priority;
     }
 
     // دالة لتحديث حالة الطلب وإضافة هذا التغيير مع وقته إلى سجل المتابعة
