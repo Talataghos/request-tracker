@@ -22,11 +22,22 @@ if (tableBody) { // نتأكد أننا داخل صفحة طلباتي
   fetch("http://localhost:8080/requests").then(r => r.json()).then(data => {
     data.forEach(req => {
       // إضافة صف جديد في الجدول لكل طلب مع رابط لصفحة التفاصيل
-      tableBody.innerHTML += `<tr><td>#${req.id}</td><td><a href="request-detailes.html?id=${req.id}" style="color:#14452f; font-weight:bold;">${req.title}</a></td><td>${req.status}</td></tr>`;
+      const delBtn = req.status === "قيد المراجعة" 
+        ? `<button style="width:auto; background:#dc3545; padding:4px 10px;" onclick="deleteRequest(${req.id})">حذف</button>` 
+        : "—";
+      tableBody.innerHTML += `<tr><td>#${req.id}</td><td><a href="request-detailes.html?id=${req.id}" style="color:#14452f; font-weight:bold;">${req.title}</a></td><td>${req.status}</td><td>${delBtn}</td></tr>`;
     });
   });
 }
-
+// دالة إرسال أمر حذف الطلب للسيرفر بعد تأكيد المستخدم
+function deleteRequest(id) {
+  if (!confirm("هل أنت متأكد من حذف هذا الطلب؟")) return; // رسالة تأكيد قبل الحذف
+  fetch("http://localhost:8080/delete-request", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: id })
+  }).then(() => location.reload()); // تحديث الصفحة بعد الحذف
+}
 // 3. متغيرات ودوال عرض وفلترة الطلبات في (لوحة الموظف)
 let allDashboardRequests = []; // مصفوفة لحفظ كل الطلبات لفلترتها لاحقاً
 const dashboardBody = document.getElementById("dashboard-body");

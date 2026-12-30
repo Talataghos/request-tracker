@@ -133,7 +133,34 @@ public class Main {
                 os.write(bytes);
             }
         });
+// 5. المسار الثالث (/delete-request): يحذف الطلب من القائمة ويحدّث الملف النصي
+        server.createContext("/delete-request", exchange -> {
+            exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().add("Access-Control-Allow-Methods", "POST, OPTIONS");
+            exchange.getResponseHeaders().add("Access-Control-Allow-Headers", "Content-Type");
 
+            if ("OPTIONS".equals(exchange.getRequestMethod())) {
+                exchange.sendResponseHeaders(204, -1);
+                return;
+            }
+
+            if ("POST".equals(exchange.getRequestMethod())) {
+                // استخراج رقم الطلب المراد حذفه من الرسالة القادمة
+                String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+                int id = Integer.parseInt(body.replaceAll(".*\"id\":(\\d+).*", "$1"));
+
+                // حذف الطلب الذي يطابق هذا الرقم من القائمة وحفظ التعديل بالملف
+                requests.removeIf(r -> r.id == id);
+                saveToFile(requests);
+            }
+
+            byte[] bytes = "{\"deleted\":true}".getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().add("Content-Type", "application/json; charset=UTF-8");
+            exchange.sendResponseHeaders(200, bytes.length);
+            try (OutputStream os = exchange.getResponseBody()) {
+                os.write(bytes);
+            }
+        });
         // تشغيل السيرفر والبدء باستقبال الطلبات
         server.start();
         System.out.println("Server is running with Request History!");
