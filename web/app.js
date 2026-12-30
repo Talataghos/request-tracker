@@ -121,7 +121,8 @@ if (adminStats && adminTable) {
   fetch("http://localhost:8080/requests").then(r => r.json()).then(data => {
     const ok = data.filter(r => r.status === "مقبول").length; // حساب عدد الطلبات المقبولة
     const wait = data.filter(r => r.status === "قيد المراجعة").length; // حساب قيد المراجعة
-    adminStats.innerHTML = `<div style="background:#f4f7f5;padding:15px;border:1px solid #14452f;flex:1;"><strong>الكل:</strong> ${data.length}</div><div style="background:#f4f7f5;padding:15px;border:1px solid #28a745;flex:1;"><strong>المقبولة:</strong> ${ok}</div><div style="background:#f4f7f5;padding:15px;border:1px solid #c5a059;flex:1;"><strong>قيد المراجعة:</strong> ${wait}</div>`;
+    const rejected = data.filter(r => r.status === "مرفوض").length; // حساب عدد الطلبات المرفوضة
+    adminStats.innerHTML = `<div style="background:#f4f7f5;padding:15px;border:1px solid #14452f;flex:1;"><strong>الكل:</strong> ${data.length}</div><div style="background:#f4f7f5;padding:15px;border:1px solid #28a745;flex:1;"><strong>المقبولة:</strong> ${ok}</div><div style="background:#f4f7f5;padding:15px;border:1px solid #c5a059;flex:1;"><strong>قيد المراجعة:</strong> ${wait}</div><div style="background:#f4f7f5;padding:15px;border:1px solid #dc3545;flex:1;"><strong>المرفوضة:</strong> ${rejected}</div>`;
     data.forEach(req => { adminTable.innerHTML += `<tr><td>#${req.id}</td><td>${req.title}</td><td>${req.status}</td></tr>`; });
   });
 }
