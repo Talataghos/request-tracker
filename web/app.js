@@ -36,7 +36,7 @@ function renderDashboard(list) {
   if (!dashboardBody) return;
   dashboardBody.innerHTML = ""; // تفريغ الجدول قبل إعادة الرسم
   list.forEach(req => {
-dashboardBody.innerHTML += `<tr><td>#${req.id}</td><td><a href="request-detailes.html?id=${req.id}" style="color:#14452f; font-weight:bold;">${req.title}</a></td><td>${req.priority}</td><td>${req.status}</td><td><button style="width:auto; background:#28a745; padding:5px 10px;" onclick="changeStatus(${req.id}, 'مقبول')">قبول</button> <button style="width:auto; background:#dc3545; padding:5px 10px;" onclick="changeStatus(${req.id}, 'مرفوض')">رفض</button></td></tr>`;  });
+dashboardBody.innerHTML += `<tr><td>#${req.id}</td><td><a href="request-detailes.html?id=${req.id}" style="color:#14452f; font-weight:bold;">${req.title}</a></td><td>${req.priority === 'مستعجل' ? '<span style="color:#dc3545; font-weight:bold;">مستعجل</span>' :req.priority}</td><td>${req.status}</td><td><button style="width:auto; background:#28a745; padding:5px 10px;" onclick="changeStatus(${req.id}, 'مقبول')">قبول</button> <button style="width:auto; background:#dc3545; padding:5px 10px;" onclick="changeStatus(${req.id}, 'مرفوض')">رفض</button></td></tr>`;  });
 }
 
 // دالة تصفية الطلبات عند تغيير القائمة المنسدلة (الكل / مقبول / مرفوض / قيد المراجعة)
